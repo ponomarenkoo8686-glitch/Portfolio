@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Пономаренко Олег | Портфоліо розробника</title>
+    <!-- Google Fonts + Font Awesome (чистый CSS, без доп. библиотек) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* кастомні зміни */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #0f172a;
+            --gray-bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-muted: #475569;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --transition: all 0.25s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / навігація */
+        .navbar {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(4px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #1e40af);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--secondary);
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* герой-секція */
+        .hero {
+            padding: 80px 0 64px 0;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 48px;
+            justify-content: space-between;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #0f172a, #1e293b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-highlight {
+            color: var(--primary);
+            background: none;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+            display: inline-block;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin-bottom: 32px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border-light);
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .hero-avatar {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+
+        .avatar-circle {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(145deg, #eef2ff, #ffffff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            border: 4px solid white;
+        }
+
+        .avatar-circle i {
+            font-size: 130px;
+            color: var(--primary);
+            filter: drop-shadow(2px 4px 12px rgba(0, 0, 0, 0.05));
+        }
+
+        /* секція загальне */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 48px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* навички */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-card i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* проекти */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 30px -12px rgba(0, 0, 0, 0.15);
+            border-color: #cbd5e1;
+        }
+
+        .project-img {
+            height: 180px;
+            background: linear-gradient(120deg, #d9e6ff, #c2dcff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--primary-dark);
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background: var(--gray-bg);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .project-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.2s;
+        }
+
+        .project-link:hover {
+            gap: 12px;
+        }
+
+        /* досвід / робота */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 28px;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            border-color: var(--primary);
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .timeline-company {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .timeline-date {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            margin-top: 12px;
+            padding-left: 0;
+        }
+
+        /* контакти */
+        .contacts-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+            background: var(--card-bg);
+            border-radius: 40px;
+            padding: 40px;
+            border: 1px solid var(--border-light);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1rem;
+        }
+
+        .contact-item i {
+            width: 32px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .social-links a {
+            font-size: 1.7rem;
+            color: #475569;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 28px;
+            border: 1px solid var(--border-light);
+            font-family: inherit;
+            background: #fefefe;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-submit {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: var(--primary);
+        }
+
+        /* футер */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* адаптив */
+        @media (max-width: 800px) {
+            .hero-grid {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .section-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+            }
+
+            .section-title {
+                text-align: center;
+                display: block;
+            }
+
+            .contacts-flex {
+                flex-direction: column;
+            }
+
+            .nav-flex {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav-links {
+                gap: 24px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .avatar-circle {
+                width: 220px;
+                height: 220px;
+            }
+
+            .avatar-circle i {
+                font-size: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .project-card {
+                margin-bottom: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <ul class="nav-links">
+                <li><a href="#home">Головна</a></li>
+                <li><a href="#skills">Навички</a></li>
+                <li><a href="#projects">Проекти</a></li>
+                <li><a href="#experience">Досвід</a></li>
+                <li><a href="#contact">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero / home -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fas fa-code"></i> Frontend & Full-stack</span>
+                    <h1>Створюю цифрові <span class="hero-highlight">рішення</span>, котрі надихають</h1>
+                    <p class="hero-desc">Вітаю! Я Пономаренко Олег — веб-розробник с фокусом на React, Node.js та
+                        створення естетичних інтерфейсів. Перетворюю  ідеї в швидкі та якісні продукти.</p>
+                    <div class="btn-group">
+                        <a href="#projects" class="btn-primary">Дивитися проекти <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="#contact" class="btn-outline">Зв'язатися</a>
+                    </div>
+                </div>
+                <div class="hero-avatar">
+                    <div class="avatar-circle">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- навички -->
+        <section id="skills" style="background: var(--gray-bg);">
+            <div class="container">
+                <h2 class="section-title">Технології & інструменти</h2>
+                <div class="skills-grid">
+                    <div class="skill-card"><i class="fab fa-react"></i> React.js</div>
+                    <div class="skill-card"><i class="fab fa-js"></i> JavaScript (ES6+)</div>
+                    <div class="skill-card"><i class="fab fa-vuejs"></i> Vue.js</div>
+                    <div class="skill-card"><i class="fab fa-node-js"></i> Node.js</div>
+                    <div class="skill-card"><i class="fab fa-python"></i> Python / Flask</div>
+                    <div class="skill-card"><i class="fab fa-tailwind"></i> Tailwind CSS</div>
+                    <div class="skill-card"><i class="fas fa-database"></i> PostgreSQL</div>
+                    <div class="skill-card"><i class="fab fa-git-alt"></i> Git & Github</div>
+                    <div class="skill-card"><i class="fas fa-cloud"></i> Docker / Vercel</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- проекти -->
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title">Вибрані проекти</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-chart-line"></i></div>
+                        <div class="project-info">
+                            <h3>Analytics Dashboard</h3>
+                            <p>Інтерактивна панель аналітики з графіками, фільтрацією в реальному часі та експортом 
+                                даних. React + Recharts.</p>
+                            <div class="tech-stack"><span class="tech-tag">React</span><span
+                                    class="tech-tag">Chart.js</span><span class="tech-tag">Tailwind</span></div>
+                            <a href="#" class="project-link">Демо <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-utensils"></i></div>
+                        <div class="project-info">
+                            <h3>Foodie Explorer</h3>
+                            <p>Платформа для пошуку рецептів та кулінарних ідей. Використовує Spoonacular API, адаптивний дизайн, обране в
+                            localStorage.</p>
+                            <div class="tech-stack"><span class="tech-tag">Vue 3</span><span
+                                    class="tech-tag">Pinia</span><span class="tech-tag">SCSS</span></div>
+                            <a href="#" class="project-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-img"><i class="fas fa-tasks"></i></div>
+                        <div class="project-info">
+                            <h3>TaskFlow Kanban</h3>
+                            <p>Kanban-дошка для управління завданнями з drag-n-drop, колонками, прогресом та авторизацією (JWT). Full-stack MERN.</p>
+                            <div class="tech-stack"><span class="tech-tag">MongoDB</span><span
+                                    class="tech-tag">Express</span><span class="tech-tag">React</span><span
+                                    class="tech-tag">Node</span></div>
+                            <a href="#" class="project-link">GitHub <i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- опит роботы -->
+        <section id="experience" style="background: var(--gray-bg);">
+            <div class="container">
+                <h2 class="section-title">Професійний шлях</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">
+                            <span>Frontend-розробник <span class="timeline-company">@ DigitalCore</span></span>
+                            <span class="timeline-date">2026 — справжній час</span>
+                        </div>
+                        <div class="timeline-desc">Разробка SPA на React + Redux Toolkit, оптимізація
+                            продуктивності (LCP, FID). Интеграція REST API, створення компонентної бібліотеки,
+                            код-ревью.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">
+                            <span>Full-stack разробник <span class="timeline-company">@ Startup Lab</span></span>
+                            <span class="timeline-date">2024 — 2026</span>
+                        </div>
+                        <div class="timeline-desc">Проектування backend на Node.js (Express), розробка frontend на
+                            Vue. Участь в архітектурі БД (PostgreSQL), деплой проектів на AWS EC2 и Vercel.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">
+                            <span>Freelance Web-розробник</span>
+                            <span class="timeline-date">2024 — 2026</span>
+                        </div>
+                        <div class="timeline-desc">Створення лендингів, корпоративних сайтів та інтернет-магазинів на
+                            чистому HTML/CSS/JS + PHP. Робота з клієнтами з США та Європи.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- контакти + форма зворотнього зв'язку -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Давайте створювати разом</h2>
+                <div class="contacts-flex">
+                    <div class="contact-info">
+                        <h3>Зв'яжіться зі мною</h3>
+                        <p>Відкритий для цікавих проектів, фрилансу та full-time запрошень. Завжди радий новим
+                            знайомствам!</p>
+                        <div class="contact-details">
+                            <div class="contact-item"><i class="fas fa-envelope"></i> ponomarenkoo8686@gmail.com</div>
+                            <div class="contact-item"><i class="fas fa-phone-alt"></i> +38 (095) 193-35-50</div>
+                            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Павлоград, Україна / віддалено
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="callback-form" action="#" method="post">
+                            <div class="input-group">
+                                <input type="text" placeholder="Ваше ім'я" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" placeholder="Email" required>
+                            </div>
+                            <div class="input-group">
+                                <textarea rows="3" placeholder="Повідомлення або ідея проекту..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit">Відправити повідомлення <i
+                                    class="fas fa-paper-plane"></i></button>
+                            <p style="font-size: 0.75rem; margin-top: 12px; color:#475569;">Натиская на кнопку, ви даєте
+                                згоду на обробку даних</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Пономаренко Олег · Всі права захищені. Створено с <i class="fas fa-heart" style="color:#ef4444;"></i>
+                для вдохновения</p>
+        </div>
+    </footer>
+
+    <!-- легкий скрипт для плавного скролла і імітація відправки форми (без перезавантаження) -->
+    <script>
+        (function () {
+            // плавна прокрутка для навігаційних силок
+            document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId && targetId.startsWith('#') && targetId !== '#') {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            e.preventDefault();
+                            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+
+            // обробка «подивитися проекти» та кнопки «зв’язатися» (вже опрацьовані вище)
+            const extraBtns = document.querySelectorAll('.btn-primary, .btn-outline');
+            extraBtns.forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#') && href !== '#') {
+                        const target = document.querySelector(href);
+                        if (target) {
+                            e.preventDefault();
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            // імітація відправки форми + алерт
+            const form = document.getElementById('callback-form');
+            if (form) {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const nameInput = this.querySelector('input[placeholder="Ваше имя"]');
+                    const emailInput = this.querySelector('input[placeholder="Email"]');
+                    const msgArea = this.querySelector('textarea');
+                    if (nameInput && emailInput && msgArea) {
+                        if (nameInput.value.trim() === '' || emailInput.value.trim() === '' || msgArea.value.trim() === '') {
+                            alert('Будь ласка, заповніть всі поля');
+                        } else {
+                            alert(`Дякую, ${nameInput.value.trim()}! Я зв'яжусь з вами найблищим часом.`);
+                            form.reset();
+                        }
+                    } else {
+                        alert('Форма відправлена');
+                        form.reset();
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
+```
